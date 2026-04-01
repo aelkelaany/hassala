@@ -276,7 +276,7 @@ function MonthlyBars({expenses,language,toBase,baseCur}){
 
 // ===== SMART ANALYSIS =====
 function SmartAnalysis({expenses,categories,language,toBase,baseCur,budgets,allExp}){
-  const now=new Date(),cm=now.toISOString().slice(0,7);
+  const now=new Date(),cm=localDS().slice(0,7);
   const me=expenses.filter(e=>e.date?.startsWith(cm)&&e.txType!=='income');
   const byP={essential:0,comfort:0,luxury:0};me.forEach(e=>{byP[e.priority||'essential']+=toBase(e.amount,e.currency);});
   const tot=Object.values(byP).reduce((a,b)=>a+b,0);
@@ -347,7 +347,19 @@ function App(){
   const analyticsExp=useMemo(()=>allExp.filter(e=>e.txType!=='income'&&(!e.budgetId||!hiddenIds.has(e.budgetId))),[allExp,hiddenIds]);
 
   // Filtered
-  const filtered=useMemo(()=>{const now=new Date();let from,to;if(dateRange==='week'){from=new Date(now);from.setDate(from.getDate()-7);to=now;}else if(dateRange==='month'){from=new Date(now.getFullYear(),now.getMonth(),1);to=now;}else if(dateRange==='year'){from=new Date(now.getFullYear(),0,1);to=now;}else{from=new Date(0);to=now;}const sq=search.trim().toLowerCase();let list=allExp;if(sq)list=list.filter(e=>(e.title||'').toLowerCase().includes(sq)||(e.notes||'').toLowerCase().includes(sq));else list=list.filter(e=>{const d=new Date(e.date+'T12:00');return d>=from&&d<=to;});return list.sort((a,b)=>b.date.localeCompare(a.date));},[allExp,dateRange,search]);
+  const filtered=useMemo(()=>{
+    const todayStr=localDS();
+    let fromStr;
+    if(dateRange==='week'){const d=new Date();d.setDate(d.getDate()-7);fromStr=localDS(d);}
+    else if(dateRange==='month'){const d=new Date();fromStr=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-01`;}
+    else if(dateRange==='year'){fromStr=`${new Date().getFullYear()}-01-01`;}
+    else{fromStr='2000-01-01';}
+    const sq=search.trim().toLowerCase();
+    let list=allExp;
+    if(sq)list=list.filter(e=>(e.title||'').toLowerCase().includes(sq)||(e.notes||'').toLowerCase().includes(sq));
+    else list=list.filter(e=>e.date>=fromStr&&e.date<=todayStr);
+    return list.sort((a,b)=>b.date.localeCompare(a.date));
+  },[allExp,dateRange,search]);
 
   const curMonth=localDS().slice(0,7);
   const monthExp=useMemo(()=>analyticsExp.filter(e=>e.date?.startsWith(curMonth)).reduce((s,e)=>s+toBase(e.amount,e.currency),0),[analyticsExp,curMonth,toBase]);
