@@ -27,11 +27,13 @@ if('serviceWorker' in navigator){const swCode=`const CACHE='hassala-v3';const UR
 :root{--gold:#F0B429;--gold-g:#F0B42922;--gold-d:#C8940A;--emerald:#10B981;--emerald-g:#10B98122;--red:#EF4444;--red-g:#EF444422;--blue:#3B82F6;--blue-g:#3B82F622;--purple:#8B5CF6;--purple-g:#8B5CF622;--amber:#F59E0B;--amber-g:#F59E0B22;--pink:#EC4899;--pink-g:#EC489922;--bg:#0A0E1A;--bg2:#111827;--bg3:#1F2937;--text:#F9FAFB;--text2:#9CA3AF;--text3:#6B7280;--border:#1F2937;--bh:#374151;--card:#111827;--card-b:#1a2332}
 .light{--bg:#F3F4F6;--bg2:#FFFFFF;--bg3:#E5E7EB;--text:#111827;--text2:#6B7280;--text3:#9CA3AF;--border:#E5E7EB;--bh:#D1D5DB;--card:#FFFFFF;--card-b:#F9FAFB;--gold:#D97706;--gold-g:#D9770612;--gold-d:#B45309}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'IBM Plex Sans Arabic','Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{width:100%;overflow-x:hidden}
+body{font-family:'IBM Plex Sans Arabic','Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;width:100%}
 [dir="ltr"] body{font-family:'Outfit','IBM Plex Sans Arabic',sans-serif}
 @media(display-mode:standalone){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
+#root{width:100%;max-width:100vw;overflow-x:hidden}
 ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .2s}.card:hover{border-color:var(--bh)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .2s;width:100%}.card:hover{border-color:var(--bh)}
 .btn{border:none;border-radius:14px;padding:10px 20px;cursor:pointer;font-weight:600;font-family:inherit;font-size:14px;transition:all .2s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.btn:active{transform:scale(.96)}
 .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#0A0E1A;box-shadow:0 4px 15px var(--gold-g)}
 .btn-emerald{background:var(--emerald);color:#fff}.btn-red{background:var(--red);color:#fff}
@@ -46,15 +48,15 @@ select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 .badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:600}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s}
 @media(min-width:640px){.overlay{align-items:center}}
-.modal{background:var(--bg2);border:1px solid var(--border);width:100%;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;animation:slideUp .3s cubic-bezier(.4,0,.2,1)}
-@media(min-width:640px){.modal{max-width:520px;border-radius:24px;max-height:85dvh}}
+.modal{background:var(--bg2);border:1px solid var(--border);width:100%;max-width:100vw;max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;animation:slideUp .3s cubic-bezier(.4,0,.2,1)}
+@media(min-width:640px){.modal{max-width:480px;border-radius:20px;max-height:85dvh}}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes toastIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);z-index:40;padding:6px 8px;padding-bottom:max(6px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);z-index:40;padding:4px 6px;padding-bottom:max(4px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;width:100%;max-width:100vw}
 .nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;cursor:pointer;transition:all .2s;color:var(--text3);font-size:10px;font-weight:600;flex:1;max-width:72px}.nav-item.active{color:var(--gold)}.nav-item span:first-child{font-size:20px;line-height:1}
 .nav-add{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#0A0E1A;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:300;cursor:pointer;box-shadow:0 4px 20px var(--gold-g);transition:all .2s;margin-top:-20px;border:3px solid var(--bg2);flex-shrink:0}.nav-add:active{transform:scale(.92)}
-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 16px;position:sticky;top:0;z-index:40;backdrop-filter:blur(12px)}
+header{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 12px;position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);width:100%;max-width:100vw}
 .light header{background:rgba(255,255,255,.9)}.light .bottom-nav{background:#fff;border-color:var(--border)}.light .card{box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .chip{padding:6px 14px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg3);color:var(--text2);transition:all .2s;white-space:nowrap}.chip.active{background:var(--gold);color:#0A0E1A;border-color:var(--gold)}
 .expense-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s}.expense-row:active{background:var(--bg3)}.expense-row:last-child{border-bottom:none}
@@ -68,8 +70,9 @@ header{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 
 .toggle-track{width:36px;height:20px;border-radius:10px;position:relative;transition:background .2s;flex-shrink:0}
 .toggle-knob{width:16px;height:16px;border-radius:8px;background:white;position:absolute;top:2px;transition:left .2s}
 .alert-bar{padding:10px 14px;border-radius:10px;font-size:12px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px}
-main{padding:0 14px 100px;max-width:600px;margin:0 auto}
-@media(max-width:400px){main{padding:0 10px 100px}.btn{padding:8px 14px;font-size:13px}.field{padding:10px 14px;font-size:13px}}
+main{padding:0 12px 100px;max-width:600px;margin:0 auto;width:100%}
+@media(max-width:400px){main{padding:0 8px 100px}.btn{padding:7px 12px;font-size:12px}.btn-sm{padding:5px 10px;font-size:11px}.field{padding:9px 12px;font-size:13px;border-radius:12px}.card{border-radius:14px}.modal{border-radius:20px 20px 0 0}header{padding:10px 12px}}
+@media(max-width:767px){.expense-row{gap:8px;padding:10px 0}.cat-icon{width:36px;height:36px;border-radius:12px;font-size:17px}.chip{padding:5px 10px;font-size:11px}.nav-add{width:48px;height:48px;font-size:24px;margin-top:-16px}}
 </style>
 <div id="root"></div>
 <script type="text/babel">
@@ -374,31 +377,31 @@ function App(){
 
   const navs=[{id:'home',icon:'🏠',label:T('الرئيسية','Home',lang)},{id:'list',icon:'📋',label:T('المعاملات','History',lang)},{id:'_add',icon:'+'},{id:'charts',icon:'📊',label:T('التحليل','Analysis',lang)},{id:'settings',icon:'⚙️',label:T('الإعدادات','Settings',lang)}];
 
-  return(<div style={{minHeight:'100dvh',display:'flex',flexDirection:'column'}}>
-    <header><div style={{maxWidth:600,margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'space-between'}}><div style={{display:'flex',alignItems:'center',gap:8}}><span style={{fontSize:28}}>💰</span><h1 style={{fontSize:20,fontWeight:800,background:'linear-gradient(135deg,var(--gold),#FBBF24)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>حصّالة</h1><span style={{fontSize:9,color:'var(--text3)',background:'var(--bg3)',padding:'2px 6px',borderRadius:6,fontWeight:600}}>v{APP_V}</span></div><div style={{display:'flex',gap:4}}><button className="btn btn-ghost btn-icon-sm" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')}>{theme==='dark'?'☀️':'🌙'}</button><button className="btn btn-ghost btn-icon-sm" style={{fontSize:12,fontWeight:800}} onClick={()=>setLang(lang==='ar'?'en':'ar')}>{lang==='ar'?'EN':'ع'}</button></div></div></header>
+  return(<div style={{minHeight:'100dvh',display:'flex',flexDirection:'column',width:'100%',maxWidth:'100vw',overflowX:'hidden'}}>
+    <header><div style={{maxWidth:600,margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'space-between',width:'100%',padding:'0 2px'}}><div style={{display:'flex',alignItems:'center',gap:6,minWidth:0}}><span style={{fontSize:24}}>💰</span><h1 style={{fontSize:18,fontWeight:800,background:'linear-gradient(135deg,var(--gold),#FBBF24)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>حصّالة</h1></div><div style={{display:'flex',gap:3,flexShrink:0}}><button className="btn btn-ghost btn-icon-sm" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')}>{theme==='dark'?'☀️':'🌙'}</button><button className="btn btn-ghost btn-icon-sm" style={{fontSize:12,fontWeight:800}} onClick={()=>setLang(lang==='ar'?'en':'ar')}>{lang==='ar'?'EN':'ع'}</button></div></div></header>
 
     <main>
     {/* ===== HOME ===== */}
     {view==='home'&&<div style={{paddingTop:16}}>
-      <div className="card" style={{padding:'24px 20px',marginBottom:14}}>
+      <div className="card" style={{padding:'16px 14px',marginBottom:14}}>
         <div style={{fontSize:12,color:'var(--text2)',fontWeight:600,marginBottom:8}}>{T('ملخص الشهر','Monthly Summary',lang)} · {new Date().toLocaleDateString(lang==='ar'?'ar-SA':'en-US',{month:'long',year:'numeric'})}</div>
-        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:12}}>
-          <div><div style={{fontSize:10,color:'var(--text3)',fontWeight:600}}>📤 {T('المصاريف','Expenses',lang)}</div><div style={{fontSize:20,fontWeight:800,color:'var(--red)'}}>{fmtMoney(monthExp)}</div></div>
-          <div><div style={{fontSize:10,color:'var(--text3)',fontWeight:600}}>📥 {T('الإيرادات','Income',lang)}</div><div style={{fontSize:20,fontWeight:800,color:'var(--emerald)'}}>{fmtMoney(monthInc)}</div></div>
-          <div><div style={{fontSize:10,color:'var(--text3)',fontWeight:600}}>💰 {T('الصافي','Net',lang)}</div><div style={{fontSize:20,fontWeight:800,color:monthNet>=0?'var(--emerald)':'var(--red)'}}>{monthNet>=0?'+':''}{fmtMoney(monthNet)}</div></div>
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8}}>
+          <div><div style={{fontSize:9,color:'var(--text3)',fontWeight:600}}>📤 {T('مصاريف','Expenses',lang)}</div><div style={{fontSize:16,fontWeight:800,color:'var(--red)'}}>{fmtMoney(monthExp)}</div></div>
+          <div><div style={{fontSize:9,color:'var(--text3)',fontWeight:600}}>📥 {T('إيرادات','Income',lang)}</div><div style={{fontSize:16,fontWeight:800,color:'var(--emerald)'}}>{fmtMoney(monthInc)}</div></div>
+          <div><div style={{fontSize:9,color:'var(--text3)',fontWeight:600}}>💰 {T('صافي','Net',lang)}</div><div style={{fontSize:16,fontWeight:800,color:monthNet>=0?'var(--emerald)':'var(--red)'}}>{monthNet>=0?'+':''}{fmtMoney(monthNet)}</div></div>
         </div>
-        <div style={{fontSize:11,color:'var(--text3)',marginTop:6}}>{baseCur}</div>
+        <div style={{fontSize:10,color:'var(--text3)',marginTop:4}}>{baseCur}</div>
       </div>
       {/* Budgets overview - with total spent */}
-      {budgets.filter(b=>!b.closed).length>0&&<div style={{marginBottom:14}}>{budgets.filter(b=>!b.closed).map(b=>{const spent=getBudgetSpent(b.id);const inc=getBudgetIncome(b.id);const eff=b.totalAmount+inc;const pct=eff?Math.min(spent/eff*100,100):0;return(<div key={b.id} className="card" style={{padding:'14px 16px',marginBottom:8,cursor:'pointer'}} onClick={()=>{setView('charts');setChartTab('budgets');setSelBudget(b.id);}}>
-        <div style={{display:'flex',justifyContent:'space-between',marginBottom:6}}><div style={{display:'flex',alignItems:'center',gap:6}}><span style={{fontSize:16}}>{b.icon}</span><span style={{fontWeight:700,fontSize:13}}>{b.title}</span>{b.isMonthly&&<span className="badge" style={{background:'var(--blue-g)',color:'var(--blue)',fontSize:9}}>📊 {T('شهرية','Monthly',lang)}</span>}</div><span style={{fontSize:12,fontWeight:700,color:pct>90?'var(--red)':pct>70?'var(--amber)':'var(--emerald)'}}>{Math.round(pct)}%</span></div>
-        <div style={{height:6,background:'var(--border)',borderRadius:3,overflow:'hidden'}}><div style={{height:'100%',width:`${pct}%`,background:pct>90?'var(--red)':pct>70?'var(--amber)':'var(--emerald)',borderRadius:3}}/></div>
-        <div style={{display:'flex',justifyContent:'space-between',marginTop:4,fontSize:11,color:'var(--text3)'}}><span>📤 {fmtMoney(spent)} {T('منصرف','spent',lang)}</span><span>✅ {fmtMoney(eff-spent)} {T('متبقي','left',lang)}</span><span style={{color:'var(--text2)',fontWeight:600}}>{fmtMoney(eff)} {b.currency}</span></div>
+      {budgets.filter(b=>!b.closed).length>0&&<div style={{marginBottom:14}}>{budgets.filter(b=>!b.closed).map(b=>{const spent=getBudgetSpent(b.id);const inc=getBudgetIncome(b.id);const eff=b.totalAmount+inc;const pct=eff?Math.min(spent/eff*100,100):0;return(<div key={b.id} className="card" style={{padding:'12px 14px',marginBottom:8,cursor:'pointer'}} onClick={()=>{setView('charts');setChartTab('budgets');setSelBudget(b.id);}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6,gap:8}}><div style={{display:'flex',alignItems:'center',gap:6,minWidth:0,flex:1}}><span style={{fontSize:16,flexShrink:0}}>{b.icon}</span><span style={{fontWeight:700,fontSize:13,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{b.title}</span>{b.isMonthly&&<span className="badge" style={{background:'var(--blue-g)',color:'var(--blue)',fontSize:8,flexShrink:0}}>📊</span>}</div><span style={{fontSize:12,fontWeight:700,flexShrink:0,color:pct>90?'var(--red)':pct>70?'var(--amber)':'var(--emerald)'}}>{Math.round(pct)}%</span></div>
+        <div style={{height:5,background:'var(--border)',borderRadius:3,overflow:'hidden'}}><div style={{height:'100%',width:`${pct}%`,background:pct>90?'var(--red)':pct>70?'var(--amber)':'var(--emerald)',borderRadius:3}}/></div>
+        <div style={{display:'flex',justifyContent:'space-between',marginTop:4,fontSize:10,color:'var(--text3)',flexWrap:'wrap',gap:2}}><span>📤 {fmtMoney(spent)} {T('منصرف','spent',lang)}</span><span>✅ {fmtMoney(eff-spent)} {T('متبقي','left',lang)}</span></div>
       </div>);})}</div>}
       {/* Recent */}
       <div className="card" style={{padding:16}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12}}><h3 style={{fontSize:15,fontWeight:700}}>🕐 {T('آخر المعاملات','Recent',lang)}</h3><button className="btn btn-ghost btn-xs" onClick={()=>setView('list')}>{T('عرض الكل','View all',lang)} →</button></div>
         {!allExp.length?<div className="empty"><div className="empty-icon">💰</div><div className="empty-title">{T('حصّالتك فاضية!','Your Hassala is empty!',lang)}</div><div className="empty-desc">{T('أضف أول معاملة وابدأ تتبع مصاريفك','Add your first transaction',lang)}</div><button className="btn btn-gold btn-sm" onClick={()=>setExpModal({_isNew:true})}>💸 {T('إضافة','Add',lang)}</button></div>:
-        allExp.sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6).map(e=>{const c=getCat(e.category);const isI=e.txType==='income';return(<div key={e.id} className="expense-row" onClick={()=>setExpModal(e)}><div className="cat-icon" style={{background:c.color+'22'}}>{c.icon}</div><div style={{flex:1,minWidth:0}}><div style={{fontWeight:600,fontSize:13}}>{e.title}</div><div style={{fontSize:11,color:'var(--text3)'}}>{new Date(e.date+'T12:00').toLocaleDateString(lang==='ar'?'ar-SA':'en-US',{day:'numeric',month:'short'})} · {lang==='ar'?c.name:c.nameEn}</div></div><div style={{textAlign:'end'}}><div style={{fontWeight:700,fontSize:14,color:isI?'var(--emerald)':'var(--text)'}}>{isI?'+':'-'}{fmtMoney(e.amount)}</div><div style={{fontSize:10,color:'var(--text3)'}}>{e.currency}</div></div></div>);})}
+        allExp.sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6).map(e=>{const c=getCat(e.category);const isI=e.txType==='income';return(<div key={e.id} className="expense-row" onClick={()=>setExpModal(e)}><div className="cat-icon" style={{background:c.color+'22'}}>{c.icon}</div><div style={{flex:1,minWidth:0,overflow:'hidden'}}><div style={{fontWeight:600,fontSize:13,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{e.title}</div><div style={{fontSize:11,color:'var(--text3)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{new Date(e.date+'T12:00').toLocaleDateString(lang==='ar'?'ar-SA':'en-US',{day:'numeric',month:'short'})} · {lang==='ar'?c.name:c.nameEn}</div></div><div style={{textAlign:'end',flexShrink:0,minWidth:0}}><div style={{fontWeight:700,fontSize:14,color:isI?'var(--emerald)':'var(--text)'}}>{isI?'+':'-'}{fmtMoney(e.amount)}</div><div style={{fontSize:10,color:'var(--text3)'}}>{e.currency}</div></div></div>);})}
       </div>
     </div>}
 
@@ -449,19 +452,19 @@ function App(){
             const prevMName=new Date(prevM+'-15').toLocaleDateString(lang==='ar'?'ar-SA':'en-US',{month:'long'});
             return(<div className="card" style={{padding:16,marginBottom:12}}>
               <div style={{fontWeight:700,fontSize:14,marginBottom:12}}>📊 {T('مقارنة شهرية','Monthly Comparison',lang)}</div>
-              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8,marginBottom:14,textAlign:'center'}}>
-                <div style={{padding:10,borderRadius:12,background:'var(--bg3)'}}><div style={{fontSize:10,color:'var(--text3)',marginBottom:4}}>{prevMName}</div><div style={{fontSize:18,fontWeight:800}}>{fmtMoney(prevTotal)}</div></div>
-                <div style={{padding:10,borderRadius:12,background:diff>0?'var(--red-g)':'var(--emerald-g)'}}><div style={{fontSize:10,color:'var(--text3)',marginBottom:4}}>{T('الفرق','Diff',lang)}</div><div style={{fontSize:18,fontWeight:800,color:diff>0?'var(--red)':'var(--emerald)'}}>{diff>0?'▲':'▼'} {fmtMoney(Math.abs(diff))}</div><div style={{fontSize:10,color:diff>0?'var(--red)':'var(--emerald)'}}>{diff>0?'+':''}{diffPct}%</div></div>
-                <div style={{padding:10,borderRadius:12,background:'var(--gold-g)'}}><div style={{fontSize:10,color:'var(--text3)',marginBottom:4}}>{curMName}</div><div style={{fontSize:18,fontWeight:800,color:'var(--gold)'}}>{fmtMoney(curTotal)}</div></div>
+              <div style={{display:'grid',gridTemplateColumns:'1fr auto 1fr',gap:6,marginBottom:14,textAlign:'center'}}>
+                <div style={{padding:8,borderRadius:10,background:'var(--bg3)',minWidth:0}}><div style={{fontSize:9,color:'var(--text3)',marginBottom:3}}>{prevMName}</div><div style={{fontSize:14,fontWeight:800}}>{fmtMoney(prevTotal)}</div></div>
+                <div style={{padding:8,borderRadius:10,background:diff>0?'var(--red-g)':'var(--emerald-g)',minWidth:0}}><div style={{fontSize:9,color:'var(--text3)',marginBottom:3}}>{T('الفرق','Diff',lang)}</div><div style={{fontSize:14,fontWeight:800,color:diff>0?'var(--red)':'var(--emerald)'}}>{diff>0?'▲':'▼'} {fmtMoney(Math.abs(diff))}</div><div style={{fontSize:9,color:diff>0?'var(--red)':'var(--emerald)'}}>{diff>0?'+':''}{diffPct}%</div></div>
+                <div style={{padding:8,borderRadius:10,background:'var(--gold-g)',minWidth:0}}><div style={{fontSize:9,color:'var(--text3)',marginBottom:3}}>{curMName}</div><div style={{fontSize:14,fontWeight:800,color:'var(--gold)'}}>{fmtMoney(curTotal)}</div></div>
               </div>
               {allCatIds.length>0&&<div><div style={{fontSize:12,fontWeight:700,color:'var(--text2)',marginBottom:8}}>{T('حسب التصنيف','By Category',lang)}</div>
-              {allCatIds.sort((a,c)=>(curByCat[c]||0)-(curByCat[a]||0)).map(cid=>{const c=getCat(cid);const cur=curByCat[cid]||0;const prev=prevByCat[cid]||0;const cd=cur-prev;return(<div key={cid} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 0',borderBottom:'1px solid var(--border)',fontSize:12}}>
-                <span style={{fontSize:16}}>{c.icon}</span>
-                <span style={{flex:1,fontWeight:600}}>{lang==='ar'?c.name:c.nameEn}</span>
-                <span style={{color:'var(--text3)',minWidth:60,textAlign:'end'}}>{fmtMoney(prev)}</span>
-                <span style={{fontWeight:700,minWidth:20,textAlign:'center'}}>{cd>0?'→':'→'}</span>
-                <span style={{fontWeight:700,minWidth:60,textAlign:'end'}}>{fmtMoney(cur)}</span>
-                <span style={{fontSize:11,fontWeight:700,minWidth:50,textAlign:'end',color:cd>0?'var(--red)':cd<0?'var(--emerald)':'var(--text3)'}}>{cd>0?'▲':'▼'}{fmtMoney(Math.abs(cd))}</span>
+              {allCatIds.sort((a,c)=>(curByCat[c]||0)-(curByCat[a]||0)).map(cid=>{const c=getCat(cid);const cur=curByCat[cid]||0;const prev=prevByCat[cid]||0;const cd=cur-prev;return(<div key={cid} style={{display:'flex',alignItems:'center',gap:6,padding:'5px 0',borderBottom:'1px solid var(--border)',fontSize:11}}>
+                <span style={{fontSize:14,flexShrink:0}}>{c.icon}</span>
+                <span style={{flex:1,fontWeight:600,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',minWidth:0}}>{lang==='ar'?c.name:c.nameEn}</span>
+                <span style={{color:'var(--text3)',flexShrink:0}}>{fmtMoney(prev)}</span>
+                <span style={{flexShrink:0}}>→</span>
+                <span style={{fontWeight:700,flexShrink:0}}>{fmtMoney(cur)}</span>
+                <span style={{fontSize:10,fontWeight:700,flexShrink:0,color:cd>0?'var(--red)':cd<0?'var(--emerald)':'var(--text3)'}}>{cd>0?'▲':'▼'}{fmtMoney(Math.abs(cd))}</span>
               </div>);})}</div>}
             </div>);
           })()}
