@@ -111,7 +111,7 @@ const ICONS=['💰','🏠','🎓','🌙','🚗','💻','🎁','✈️','🏕️'
 function getStoredRates(){try{return JSON.parse(localStorage.getItem('hassala-rates'))||{rates:DEF_RATES,base:'USD',baseCurrency:'SAR'};}catch(e){return{rates:DEF_RATES,base:'USD',baseCurrency:'SAR'};}}
 function saveRates(d){localStorage.setItem('hassala-rates',JSON.stringify(d));}
 async function fetchLiveRates(){
-  const apply=(raw)=>{const f=getStoredRates();const rates={USD:1,SAR:raw.SAR||3.75,EGP:raw.EGP||51.5,EUR:raw.EUR||0.92,GBP:raw.GBP||0.79};const m={...rates};if(f.manualOverrides)Object.entries(f.manualOverrides).forEach(([k,v])=>{m[k]=v;});const d={...f,rates:m,base:'USD',updated:new Date().toISOString()};saveRates(d);return d;};
+  const apply=(raw)=>{const f=getStoredRates();const rates={USD:1,SAR:raw.SAR||3.75,EGP:raw.EGP||51.5,EUR:raw.EUR||0.92,GBP:raw.GBP||0.79};const d={...f,rates,base:'USD',updated:new Date().toISOString(),manualOverrides:{}};saveRates(d);return d;};
   try{const r=await fetch('https://latest.currency-api.pages.dev/v1/currencies/usd.json?t='+Date.now(),{cache:'no-store'});const d=await r.json();if(d.usd?.egp)return apply({SAR:d.usd.sar,EGP:d.usd.egp,EUR:d.usd.eur,GBP:d.usd.gbp});}catch(e){}
   try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});const d=await r.json();if(d.result==='success')return apply({SAR:d.rates.SAR,EGP:d.rates.EGP,EUR:d.rates.EUR,GBP:d.rates.GBP});}catch(e){}
   return getStoredRates();
@@ -515,16 +515,34 @@ function App(){
       <div className="card" style={{padding:16}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12}}><span style={{fontWeight:700,fontSize:14}}>📂 {T('التصنيفات','Categories',lang)} ({cats.length})</span><button className="btn btn-gold btn-xs" onClick={()=>setCatModal({})}>➕</button></div><div style={{display:'flex',flexDirection:'column',gap:4}}>{cats.map(c=>(<div key={c.id} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 0',borderBottom:'1px solid var(--border)'}}><div style={{width:32,height:32,borderRadius:8,background:c.color+'22',display:'flex',alignItems:'center',justifyContent:'center',fontSize:16}}>{c.icon}</div><div style={{flex:1}}><div style={{fontSize:13,fontWeight:600}}>{lang==='ar'?c.name:c.nameEn}{c.catType==='income'&&<span style={{fontSize:9,color:'var(--emerald)',marginRight:4,marginLeft:4}}>📥</span>}</div>{c.plannedBudget&&<div style={{fontSize:10,color:'var(--text3)'}}>📊 {T('مخطط:','Plan:',lang)} {fmtMoney(c.plannedBudget)} {baseCur}</div>}</div><button className="btn btn-ghost btn-icon-sm" onClick={()=>setCatModal(c)} style={{fontSize:11}}>✏️</button><button className="btn btn-ghost btn-icon-sm" style={{color:'var(--red)',fontSize:11}} onClick={()=>handleDelCat(c)}>🗑️</button></div>))}</div></div>
       <div className="card" style={{padding:16}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12}}><span style={{fontWeight:700,fontSize:14}}>🔄 {T('القوالب المتكررة','Recurring',lang)}</span><button className="btn btn-gold btn-xs" onClick={()=>setRecurModal(true)}>⚙️</button></div><div style={{fontSize:12,color:'var(--text2)'}}>{getRecurring().length} {T('قالب','templates',lang)}</div></div>
       <div className="card" style={{padding:16}}>
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}}><span style={{fontWeight:700,fontSize:14}}>💱 {T('العملات وأسعار الصرف','Currency & Rates',lang)}</span><button className="btn btn-ghost btn-xs" onClick={async()=>{const d=await fetchLiveRates();setRateData(d);toast(T('تم التحديث 💱','Updated 💱',lang));}}>🔄 {T('تحديث','Refresh',lang)}</button></div>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}}><span style={{fontWeight:700,fontSize:14}}>💱 {T('العملات وأسعار الصرف','Currency & Rates',lang)}</span><button className="btn btn-ghost btn-xs" onClick={async()=>{const d=await fetchLiveRates();setRateData(d);toast(T('تم تحديث الأسعار من السوق 💱','Market rates updated 💱',lang));}}>🔄 {T('تحديث من السوق','Market Rates',lang)}</button></div>
         {/* Base currency selector */}
         <div style={{marginBottom:14}}><span className="label">{T('العملة الأساسية للتطبيق','App Base Currency',lang)}</span>
           <div style={{display:'flex',gap:4,flexWrap:'wrap'}}>{CURRENCIES.map(c=>(<div key={c.code} onClick={()=>{const d={...rateData,baseCurrency:c.code};saveRates(d);setRateData(d);toast(T(`تم تغيير العملة الأساسية إلى ${c.code} ✅`,`Base currency changed to ${c.code} ✅`,lang));}} style={{padding:'8px 14px',borderRadius:10,cursor:'pointer',fontSize:13,fontWeight:700,background:baseCur===c.code?'var(--gold-g)':'var(--bg3)',color:baseCur===c.code?'var(--gold)':'var(--text2)',border:`2px solid ${baseCur===c.code?'var(--gold)':'transparent'}`,transition:'all .15s'}}>{c.icon} {c.code}</div>))}</div>
         </div>
-        {/* Rates relative to base */}
+        {/* Rates relative to base — editable */}
         <div style={{marginBottom:14}}>
-          <span className="label">{T('أسعار الصرف مقابل','Exchange Rates vs',lang)} {baseCur}</span>
-          {CURRENCIES.filter(c=>c.code!==baseCur).map(c=>{const baseRate=rates[baseCur]||1;const curRate=rates[c.code]||1;const relRate=curRate/baseRate;const inv=baseRate/curRate;return(<div key={c.code} style={{display:'flex',alignItems:'center',gap:8,padding:'8px 0',borderBottom:'1px solid var(--border)'}}><span style={{fontSize:18}}>{c.icon}</span><div style={{flex:1}}><div style={{fontWeight:700,fontSize:13}}>{c.code} <span style={{color:'var(--text3)',fontWeight:400,fontSize:11}}>{lang==='ar'?c.name:c.nameEn}</span></div><div style={{fontSize:11,color:'var(--text3)'}}>1 {baseCur} = {relRate<1?relRate.toFixed(4):fmtMoney(relRate.toFixed(2))} {c.code}</div></div><div style={{textAlign:'end'}}><div style={{fontSize:14,fontWeight:800,color:'var(--gold)'}}>{inv<1?inv.toFixed(4):fmtMoney(inv.toFixed(2))}</div><div style={{fontSize:9,color:'var(--text3)'}}>1 {c.code} = ? {baseCur}</div></div></div>);})}
-          <div style={{fontSize:10,color:'var(--text3)',marginTop:6}}>{T('آخر تحديث: ','Updated: ',lang)}{rateData.updated?new Date(rateData.updated).toLocaleString(lang==='ar'?'ar-SA':'en-US'):'-'}</div>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
+            <span className="label" style={{margin:0}}>{T('أسعار الصرف مقابل','Rates vs',lang)} {baseCur}</span>
+          </div>
+          {CURRENCIES.filter(c=>c.code!==baseCur).map(c=>{const baseRate=rates[baseCur]||1;const curRate=rates[c.code]||1;const displayRate=curRate/baseRate;const isManual=!!(rateData.manualOverrides||{})[c.code];return(<div key={c.code} style={{display:'flex',alignItems:'center',gap:8,padding:'8px 0',borderBottom:'1px solid var(--border)'}}>
+            <span style={{fontSize:18}}>{c.icon}</span>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontWeight:700,fontSize:13,display:'flex',alignItems:'center',gap:4}}>{c.code} {isManual&&<span style={{fontSize:8,padding:'1px 5px',borderRadius:4,background:'var(--amber-g)',color:'var(--amber)',fontWeight:700}}>{T('يدوي','Manual',lang)}</span>}</div>
+              <div style={{fontSize:10,color:'var(--text3)'}}>1 {baseCur} = ? {c.code}</div>
+            </div>
+            <input type="number" inputMode="decimal" defaultValue={displayRate<1?displayRate.toFixed(6):displayRate.toFixed(4)} key={`${c.code}-${displayRate}`}
+              style={{width:90,padding:'6px 8px',borderRadius:8,border:`1.5px solid ${isManual?'var(--amber)':'var(--border)'}`,background:isManual?'var(--amber-g)':'var(--bg)',color:'var(--text)',fontSize:13,fontWeight:700,textAlign:'center',fontFamily:'inherit',outline:'none'}}
+              onFocus={e=>e.target.select()}
+              onBlur={e=>{const v=parseFloat(e.target.value);if(v>0&&Math.abs(v-displayRate)>0.0001){const newAbsRate=v*(rates[baseCur]||1);const mo={...(rateData.manualOverrides||{}),[c.code]:newAbsRate};const nr={...rateData.rates,[c.code]:newAbsRate};const d={...rateData,rates:nr,manualOverrides:mo};saveRates(d);setRateData(d);toast(T(`تم حفظ سعر ${c.code} = ${v} ✅`,`${c.code} rate saved = ${v} ✅`,lang));}}}
+              onKeyDown={e=>{if(e.key==='Enter')e.target.blur();}}
+            />
+          </div>);})}
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:8,fontSize:10,color:'var(--text3)'}}>
+            <span>{T('عدّل السعر يدوياً ← اضغط تحديث للرجوع لأسعار السوق','Edit rate manually ← press refresh for market rates',lang)}</span>
+          </div>
+          <div style={{fontSize:10,color:'var(--text3)',marginTop:2}}>{T('آخر تحديث: ','Updated: ',lang)}{rateData.updated?new Date(rateData.updated).toLocaleString(lang==='ar'?'ar-SA':'en-US'):'-'}</div>
+          {Object.keys(rateData.manualOverrides||{}).length>0&&<div style={{marginTop:8,padding:'8px 12px',borderRadius:10,background:'var(--amber-g)',border:'1px solid var(--amber)',fontSize:11,color:'var(--amber)',fontWeight:600}}>⚠️ {T('يوجد أسعار معدّلة يدوياً — اضغط 🔄 تحديث للرجوع لأسعار السوق','Manual rates active — press 🔄 Refresh for market rates',lang)}</div>}
         </div>
         {/* Currency converter */}
         <div style={{padding:14,borderRadius:14,background:'var(--bg3)',border:'1px solid var(--border)'}}>
